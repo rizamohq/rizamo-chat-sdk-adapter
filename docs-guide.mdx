@@ -1,0 +1,59 @@
+---
+title: Chat SDK
+description: Answer comments, messages and reviews from a Chat SDK bot, with the @rizamo/chat-sdk-adapter package.
+---
+
+The adapter turns Rizamo's inbox into [Chat SDK](https://chat-sdk.dev) threads: comments on every network, Instagram and Facebook messages, and Google Business Profile reviews. Your bot replies as the account, through the API.
+
+```bash
+npm install @rizamo/chat-sdk-adapter chat @chat-adapter/state-memory
+```
+
+```ts
+import { Chat } from "chat";
+import { createMemoryState } from "@chat-adapter/state-memory";
+import { createRizamoAdapter } from "@rizamo/chat-sdk-adapter";
+
+export const bot = new Chat({
+  userName: "cafe-bot",
+  adapters: { rizamo: createRizamoAdapter() },
+  state: createMemoryState(),
+});
+
+bot.onNewMention(async (thread, message) => {
+  await thread.post(`Thanks, ${message.author.fullName}!`);
+});
+
+bot.onDirectMessage(async (thread) => {
+  await thread.post("Thanks for your message. We answer within the hour.");
+});
+```
+
+Then route your [webhook](/webhooks) endpoint to the bot, here in Next.js:
+
+```ts
+import { after } from "next/server";
+import { bot } from "@/lib/bot";
+
+export async function POST(request: Request) {
+  return bot.webhooks.rizamo(request, { waitUntil: (task) => after(() => task) });
+}
+```
+
+## Setup
+
+- An [API key](/authentication#api-keys) with `inbox:read` and `inbox:write`, in `RIZAMO_API_KEY`.
+- A webhook endpoint at the route above, with `comment.received`, `message.received`, `review.received` and `review.updated`, and its signing secret in `RIZAMO_WEBHOOK_SECRET`. The adapter checks every delivery's signature and refuses the rest.
+
+## What goes where
+
+| Rizamo | Chat SDK |
+| --- | --- |
+| A comment thread or a review | A thread, to `onNewMention` |
+| Messages with one person | A DM thread, to `onDirectMessage` |
+| The account | The channel |
+| A review the reviewer changed | `onMessageUpdated` |
+
+Replies are plain text, within each network's limits: Markdown is flattened and files are refused. A message can be answered for 24 hours after the person's last one, and replying to a review again replaces the reply. `bot.getAdapter("rizamo")` also marks threads done, hands them to a teammate, and hides, likes and deletes comments.
+
+Source and every option: [rizamohq/rizamo-chat-sdk-adapter](https://github.com/rizamohq/rizamo-chat-sdk-adapter).

@@ -1,0 +1,72 @@
+{
+  "name": "@rizamo/chat-sdk-adapter",
+  "version": "0.1.0",
+  "description": "Rizamo adapter for Chat SDK: answer comments on Instagram, Facebook, TikTok, Threads, LinkedIn and YouTube, Instagram and Facebook messages, and Google Business Profile reviews from one bot.",
+  "keywords": [
+    "chat-sdk",
+    "chat-adapter",
+    "rizamo",
+    "social-media",
+    "comments",
+    "inbox",
+    "instagram",
+    "facebook",
+    "tiktok",
+    "threads",
+    "linkedin",
+    "youtube",
+    "google-business-profile"
+  ],
+  "homepage": "https://docs.rizamo.com/frameworks/chat-sdk",
+  "bugs": {
+    "url": "https://github.com/rizamohq/rizamo-chat-sdk-adapter/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rizamohq/rizamo-chat-sdk-adapter.git"
+  },
+  "license": "MIT",
+  "author": "Rizamo <hi@rizamo.com> (https://rizamo.com)",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@chat-adapter/shared": "^4.45.0",
+    "rizamo": "^1.6.0"
+  },
+  "peerDependencies": {
+    "chat": "^4.45.0"
+  },
+  "devDependencies": {
+    "@chat-adapter/state-memory": "^4.45.0",
+    "@types/node": "^22.0.0",
+    "chat": "^4.45.0",
+    "standardwebhooks": "^1.0.0",
+    "typescript": "^5.9.0",
+    "vitest": "^4.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
