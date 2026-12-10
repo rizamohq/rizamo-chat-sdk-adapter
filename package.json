@@ -1,7 +1,7 @@
 {
   "name": "@rizamo/chat-sdk-adapter",
-  "version": "0.1.0",
-  "description": "Rizamo adapter for Chat SDK: answer comments on Instagram, Facebook, TikTok, Threads, LinkedIn and YouTube, Instagram and Facebook messages, and Google Business Profile reviews from one bot.",
+  "version": "0.1.1",
+  "description": "Rizamo adapter for Chat SDK: answer comments on Instagram, Facebook, TikTok, Threads, LinkedIn, YouTube and Bluesky, Instagram, Facebook and Bluesky messages, and Google Business Profile reviews from one bot.",
   "keywords": [
     "chat-sdk",
     "chat-adapter",
@@ -15,6 +15,7 @@
     "threads",
     "linkedin",
     "youtube",
+    "bluesky",
     "google-business-profile"
   ],
   "homepage": "https://docs.rizamo.com/frameworks/chat-sdk",

@@ -1,8 +1,8 @@
 # @rizamo/chat-sdk-adapter
 
-[Rizamo](https://rizamo.com) adapter for [Chat SDK](https://chat-sdk.dev). One bot answers comments on Instagram, Facebook, TikTok, Threads, LinkedIn and YouTube, Instagram and Facebook messages, and Google Business Profile reviews.
+[Rizamo](https://rizamo.com) adapter for [Chat SDK](https://chat-sdk.dev). One bot answers comments on Instagram, Facebook, TikTok, Threads, LinkedIn, YouTube and Bluesky, Instagram, Facebook and Bluesky messages, and Google Business Profile reviews.
 
-The accounts connect in Rizamo, so you need no Meta, TikTok, LinkedIn or Google developer app of your own: one API key and one webhook.
+The accounts connect in Rizamo, so you need no Meta, TikTok, LinkedIn or Google developer app of your own: one API key and one webhook. Docs: [docs.rizamo.com/frameworks/chat-sdk](https://docs.rizamo.com/frameworks/chat-sdk).
 
 ## Install
 
@@ -31,7 +31,7 @@ bot.onNewMention(async (thread, message) => {
   await thread.post(`Thanks, ${message.author.fullName}!`);
 });
 
-// An Instagram or Facebook message
+// An Instagram, Facebook or Bluesky message
 bot.onDirectMessage(async (thread, message) => {
   await thread.post("Thanks for your message. We answer within the hour.");
 });
@@ -59,7 +59,7 @@ Every delivery is checked against the secret on its raw body (Standard Webhooks)
 | Rizamo | Chat SDK |
 | --- | --- |
 | A comment and the replies under it | A thread |
-| Private messages with one person (Instagram, Facebook) | A DM thread (`thread.isDM`) |
+| Private messages with one person (Instagram, Facebook, Bluesky) | A DM thread (`thread.isDM`) |
 | A Google Business Profile review | A thread whose reply is the business's one reply |
 | The account the thread belongs to | The channel |
 | `comment.received`, `message.received`, `review.received` | A new message |
@@ -68,7 +68,7 @@ Every delivery is checked against the secret on its raw body (Standard Webhooks)
 
 Every comment, message and review in Rizamo's inbox is addressed to the account, so the adapter marks each one as a mention:
 
-- `onDirectMessage` gets Instagram and Facebook messages.
+- `onDirectMessage` gets Instagram, Facebook and Bluesky messages.
 - `onNewMention` gets new comments and reviews (and messages, when no `onDirectMessage` is set).
 - `onSubscribedMessage` gets later comments in threads the bot subscribed to.
 
@@ -85,7 +85,9 @@ Replies are plain text: Markdown is flattened (a link keeps its address), cards 
 | Threads comments | Up to 500 characters, an emoji counting as its bytes |
 | LinkedIn comments (Pages) | Up to 1,248 characters |
 | YouTube comments | Up to 2,000 characters, under the thread's first comment, 50 a channel a day |
+| Bluesky comments | Up to 300 characters as people see them (an emoji with its skin tone is one) |
 | Instagram, Facebook messages | For 24 hours after the person's last message |
+| Bluesky messages | Up to 1,000 characters as people see them, at any time |
 | Google Business Profile reviews | Up to 4,096 bytes. Replying again replaces the reply, and Google checks it |
 
 Threads, LinkedIn and YouTube replies go out in the background: `thread.post` returns while the reply is on its way (`raw.message.delivery` is `sending`). Messages need the account connected through its Facebook Page: an Instagram account with Instagram's own login has none. On Threads, replies to the account come in only for Threads testers until Meta approves Rizamo's access.
@@ -116,7 +118,7 @@ createRizamoAdapter({
 const rizamo = bot.getAdapter("rizamo");
 
 await rizamo.updateThread(thread.id, { status: "done" }); // or assigneeId: "user_..." to hand it to a teammate
-await rizamo.hideComment(thread.id, message.id); // Instagram, Facebook, TikTok, Threads
+await rizamo.hideComment(thread.id, message.id); // Instagram, Facebook, TikTok, Threads, Bluesky
 await rizamo.likeComment(thread.id, message.id); // Facebook and LinkedIn Pages; addReaction with thumbs_up does the same
 await rizamo.deleteMessage(thread.id, message.id); // a comment, with the replies under it: cannot be undone
 
