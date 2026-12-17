@@ -43,7 +43,7 @@ export async function POST(request: Request) {
 ## Setup
 
 - An [API key](/authentication#api-keys) with `inbox:read` and `inbox:write`, in `RIZAMO_API_KEY`.
-- A webhook endpoint at the route above, with `comment.received`, `message.received`, `review.received` and `review.updated`, and its signing secret in `RIZAMO_WEBHOOK_SECRET`. The adapter checks every delivery's signature and refuses the rest.
+- A webhook endpoint at the route above, with `comment.received` and `message.received`, and its signing secret in `RIZAMO_WEBHOOK_SECRET`. The adapter checks every delivery's signature and refuses the rest. Add `review.received` and `review.updated` only once a person approves each reply to a review, or the business consents to automated replies, as Google requires.
 
 ## What goes where
 
